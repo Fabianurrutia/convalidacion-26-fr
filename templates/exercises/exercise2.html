@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio de sesión{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <h1>Inicio de sesión</h1>
+
+    <form method="POST" action="{{ url_for('exercise_two') }}">
+        <label for="name">Ingresa tu nombre</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="password">Ingresa tu contraseña</label>
+        <input type="password" id="password" name="password" required>
+
+        <div class="center">
+            <button type="submit" class="blue-button">Verificar</button>
+        </div>
+    </form>
+
+    {% if message %}
+    <div class="result">
+        <p>{{ message }}</p>
+    </div>
+    {% endif %}
+
+    <div class="center">
+        <a class="back-button" href="{{ url_for('index') }}">Volver al menu principal</a>
+    </div>
+</div>
+{% endblock %}

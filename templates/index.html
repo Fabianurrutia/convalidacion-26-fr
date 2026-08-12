@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block titulo %}Main Menu{% endblock %}
+
+{% block contenido %}
+<div class="menu">
+    <a class="menu-button purple-button" href="{{ url_for('exercise_one') }}">Ejercicio 1</a>
+    <a class="menu-button green-button" href="{{ url_for('exercise_two') }}">Ejercicio 2</a>
+</div>
+{% endblock %}

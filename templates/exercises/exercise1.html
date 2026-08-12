@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Calculo de compras{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <h1>Calculo de compras</h1>
+
+    <form method="POST" action="{{ url_for('exercise_one') }}">
+        <label for="name">Ingresa tu nombre</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="age">Ingresa tu edad</label>
+        <input type="number" id="age" name="age" min="0" required>
+
+        <label for="quantity">Ingresa la cantidad de tarros de pintura a comprar</label>
+        <input type="number" id="quantity" name="quantity" min="1" required>
+
+        <div class="center">
+            <button type="submit" class="blue-button">Calcular</button>
+        </div>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p>Nombre del cliente: {{ result.name }}</p>
+        <p>Total sin descuento: ${{ result.total_without_discount }}</p>
+        <p>El descuento es : ${{ result.discount }}</p>
+        <p>El total a pagar es de : ${{ result.total_to_pay }}</p>
+    </div>
+    {% endif %}
+
+    <div class="center">
+        <a class="back-button" href="{{ url_for('index') }}">Volver al menu principal</a>
+    </div>
+</div>
+{% endblock %}
